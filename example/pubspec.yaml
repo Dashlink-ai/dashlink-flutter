@@ -1,0 +1,16 @@
+name: dashlink_example
+description: Sample app for the Dashlink Flutter plugin.
+publish_to: "none"
+version: 1.0.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dashlink:
+    path: ../
+
+flutter:
+  uses-material-design: true
