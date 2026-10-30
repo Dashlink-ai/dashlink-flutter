@@ -1,16 +1,31 @@
 # dashlink (Flutter)
 
-Flutter wrapper around the native Dashlink SDKs:
+Flutter plugin around the native Dashlink SDKs:
 
 - Android: [dashlink-android](https://github.com/dashlink/dashlink-android) (`getDynamicLink` + Play Install Referrer)
 - iOS: [dashlink-ios](https://github.com/dashlink/dashlink-ios) (`handleUniversalLink` + pasteboard first-open)
 
-Routing still requires an `autoVerify` intent-filter / `applinks:` host in the **native** app. This plugin does not replace association.
+Routing still requires an `autoVerify` intent-filter / `applinks:` host in the **native** app. This plugin does not replace association. It is not an MMP: no SKAdNetwork, no in-app events, no link creation.
 
 ```dart
+await Dashlink.configure('dlk_sdk_…');
+await Dashlink.setDynamicLinkHosts(['yourbrand.dshl.in']);
+
 final pending = await Dashlink.getDynamicLink();
-pending?.appUrl; // plus isDeferred, clickId, utm*
+pending?.appUrl;
+
+final live = await Dashlink.handleUniversalLink(url);
+live?.appUrl;
 ```
+
+## Two calls
+
+| Call | What it does |
+|---|---|
+| `getDynamicLink()` | Startup. Android reads the current activity intent and, on first open, Play Install Referrer. iOS runs the pasteboard deferred check only. |
+| `handleUniversalLink(url)` | Live tap. Forward every URL from the app-links stream. Required on iOS. |
+
+`setDynamicLinkHosts` is required the same way as the native SDKs. Call it after `configure`. An empty list lets any https URL with a back-half through. On Android the plugin stores the list and reapplies it after `configure`, because native `configure` replaces the singleton.
 
 ## Install
 
@@ -19,7 +34,7 @@ dependencies:
   dashlink: ^1.0.0
 ```
 
-Also add the native SDKs (the plugin `compileOnly` / CocoaPods-depends them):
+Also add the native SDKs:
 
 **Android** `app/build.gradle.kts`:
 
@@ -27,16 +42,16 @@ Also add the native SDKs (the plugin `compileOnly` / CocoaPods-depends them):
 implementation("ai.dashlink:dashlink-android:1.0.0")
 ```
 
-**iOS** `ios/Podfile` (or let the plugin’s podspec pull `Dashlink ~> 1.0.0`).
+**iOS**: the plugin podspec pulls `pod 'Dashlink', '~> 1.0.0'`.
 
-Declare the Dynamic Link host in `AndroidManifest.xml` and Associated Domains. See the native READMEs.
+Declare the Dynamic Link host in `AndroidManifest.xml` and Associated Domains.
 
-## Deferred
+## API key
 
-First open after a store install is handled by the native SDKs. Call `Dashlink.getDynamicLink()` at startup. iOS may show a paste banner; see [dashlink-ios deferred docs](https://github.com/dashlink/dashlink-ios/blob/main/docs/deferred-deep-linking.md).
+Create a Dynamic Link API key (Settings → API Keys → Type Dynamic Link) and call `configure` before resolve. REST keys (`dlk_live_`) are rejected.
 
-## Tracking
+## Docs
 
-Same `click_id` join as native. This wrapper does not add MMP / SKAN behaviour.
-
-Native docs: [Android](https://github.com/dashlink/dashlink-android) · [iOS](https://github.com/dashlink/dashlink-ios)
+- [Getting started](docs/getting-started.md)
+- [Deferred deep linking](docs/deferred-deep-linking.md)
+- [Tracking](docs/tracking.md)

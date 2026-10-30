@@ -10,6 +10,19 @@ public class DashlinkPlugin: NSObject, FlutterPlugin {
 
     public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
         switch call.method {
+        case "configure":
+            let args = call.arguments as? [String: Any]
+            guard let apiKey = args?["apiKey"] as? String, !apiKey.isEmpty else {
+                result(FlutterError(code: "configure", message: "apiKey required", details: nil))
+                return
+            }
+            DynamicLinks.configure(apiKey: apiKey)
+            result(nil)
+        case "setDynamicLinkHosts":
+            let args = call.arguments as? [String: Any]
+            let hosts = (args?["hosts"] as? [String]) ?? []
+            DynamicLinks.shared.dynamicLinkHosts = Set(hosts.map { $0.lowercased() })
+            result(nil)
         case "getDynamicLink":
             DynamicLinks.shared.performDeferredCheckIfNeeded { link, error in
                 if let error {

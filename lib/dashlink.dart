@@ -55,6 +55,17 @@ class Dashlink {
 
   static const String sdkVersion = '1.0.0';
 
+  /// Persist a Dynamic Link API key (`dlk_sdk_…`) before any resolve.
+  static Future<void> configure(String apiKey) async {
+    await _channel.invokeMethod<void>('configure', {'apiKey': apiKey});
+  }
+
+  /// Hosts the SDK may treat as Dynamic Link domains. Required. An empty list
+  /// lets any https URL with a back-half through.
+  static Future<void> setDynamicLinkHosts(List<String> hosts) async {
+    await _channel.invokeMethod<void>('setDynamicLinkHosts', {'hosts': hosts});
+  }
+
   /// Live tap (App Link / Universal Link) plus first-open deferred recovery.
   ///
   /// Native Android runs Play Install Referrer on first open. Native iOS

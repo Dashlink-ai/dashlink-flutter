@@ -18,18 +18,45 @@ import ai.dashlink.sdk.PendingDynamicLink
 class DashlinkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware {
     private lateinit var channel: MethodChannel
     private var activity: Activity? = null
+    private var appContext: android.content.Context? = null
+    private var hosts: List<String> = emptyList()
 
     override fun onAttachedToEngine(@NonNull binding: FlutterPlugin.FlutterPluginBinding) {
         channel = MethodChannel(binding.binaryMessenger, "ai.dashlink/sdk")
         channel.setMethodCallHandler(this)
+        appContext = binding.applicationContext
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        if (call.method == "configure") {
+            val apiKey = call.argument<String>("apiKey")
+            val ctx = appContext ?: activity
+            if (ctx == null) {
+                result.error("no_context", "Dashlink.configure needs an application context", null)
+                return
+            }
+            try {
+                Dashlink.configure(ctx, apiKey ?: "")
+                applyHosts(ctx)
+                result.success(null)
+            } catch (e: Exception) {
+                result.error("configure", e.message, null)
+            }
+            return
+        }
+        if (call.method == "setDynamicLinkHosts") {
+            val raw = call.argument<List<String>>("hosts")
+            hosts = raw ?: emptyList()
+            applyHosts()
+            result.success(null)
+            return
+        }
         val act = activity
         if (act == null) {
             result.error("no_activity", "Dashlink requires an Activity", null)
             return
         }
+        applyHosts(act)
         val sdk = Dashlink.getInstance(act)
         when (call.method) {
             "getDynamicLink" -> {
@@ -68,6 +95,15 @@ class DashlinkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityA
 
     override fun onDetachedFromActivity() {
         activity = null
+    }
+
+    private fun applyHosts(context: android.content.Context? = appContext ?: activity) {
+        val ctx = context ?: return
+        try {
+            Dashlink.getInstance(ctx).setDynamicLinkHosts(hosts)
+        } catch (_: Exception) {
+            // configure has not run yet; the next resolve applies the stored list.
+        }
     }
 }
 

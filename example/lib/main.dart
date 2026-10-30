@@ -23,6 +23,9 @@ class _SampleAppState extends State<SampleApp> {
 
   Future<void> _load() async {
     try {
+      // Replace with a Dynamic Link key from Settings → API Keys (Type: Dynamic Link).
+      await Dashlink.configure('dlk_sdk_REPLACE_ME');
+      await Dashlink.setDynamicLinkHosts(['yourbrand.dshl.in']);
       final pending = await Dashlink.getDynamicLink();
       setState(() {
         if (pending == null) {
