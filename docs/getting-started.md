@@ -6,7 +6,7 @@ In Dashlink: Settings → API Keys → Type **Dynamic Link**. Copy the `dlk_sdk_
 
 ```dart
 await Dashlink.configure('dlk_sdk_…');
-await Dashlink.setDynamicLinkHosts(['yourbrand.dshl.in']);
+await Dashlink.setDynamicLinkHosts(['demo.dshl.in']);
 ```
 
 REST keys (`dlk_live_`) are rejected. `setDynamicLinkHosts` restricts which https URLs the native SDK treats as Dashlink short URLs. If you skip it, any https URL with a back-half is resolved. On Android the plugin stores the list and reapplies it after `configure`.
@@ -30,8 +30,8 @@ iOS: the plugin podspec pulls `pod 'Dashlink', '~> 1.0.0'`.
 
 Association stays in the native project. This plugin does not invent OS intercept.
 
-- Android: `autoVerify` intent-filter for `yourbrand.dshl.in`.
-- iOS: Associated Domains `applinks:yourbrand.dshl.in`.
+- Android: `autoVerify` intent-filter for `demo.dshl.in`.
+- iOS: Associated Domains `applinks:demo.dshl.in`.
 
 Reinstall after changing the filter or entitlement so verification runs again.
 

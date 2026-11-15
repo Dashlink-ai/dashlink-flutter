@@ -9,7 +9,7 @@ Routing still requires an `autoVerify` intent-filter / `applinks:` host in the *
 
 ```dart
 await Dashlink.configure('dlk_sdk_…');
-await Dashlink.setDynamicLinkHosts(['yourbrand.dshl.in']);
+await Dashlink.setDynamicLinkHosts(['demo.dshl.in']);
 
 final pending = await Dashlink.getDynamicLink();
 pending?.appUrl;
