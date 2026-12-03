@@ -8,11 +8,19 @@ One-time setup. Use the Dashlink engineering pub.dev account (not a personal log
 2. Optionally create a **verified publisher** (GitHub org **Dashlink-ai** or domain **dashlink.ai**) so the package lists under your brand.
 3. Confirm you can open [publish a new package](https://pub.dev/packages/publish) while signed in.
 
-## 2. Upload token
+## 2. Automated publishing (recommended)
 
-1. pub.dev → **Admin** → **Authorization: Uploaders** (or **Create token** on the account page).
-2. Create a token scoped to publish **`dashlink`** (or full upload if that is the only option).
-3. Copy the token once; store only in GitHub Secrets.
+After the first version exists on pub.dev, enable **publishing from GitHub Actions** on the package admin page ([sign in](https://pub.dev/) first):
+
+1. Open **Admin** → **Automated publishing** for package `dashlink`.
+2. Repository: `Dashlink-ai/dashlink-flutter`, workflow: `pub-publish.yml`, tag pattern: `{{version}}` (bare `1.0.2` tags).
+3. Save. Tag pushes then use OIDC via `dart-lang/setup-dart` (no long-lived token).
+
+## 3. Upload token (optional fallback)
+
+1. Sign in at [pub.dev](https://pub.dev/), then open account **Admin** / token UI (shown after login).
+2. Create an upload token scoped to publish **`dashlink`**.
+3. Copy the token once; store only in GitHub Secrets as `PUB_TOKEN` (used when OIDC is not configured).
 
 Configure locally for manual publish:
 
@@ -21,7 +29,7 @@ dart pub token add https://pub.dev --env-var PUB_TOKEN
 export PUB_TOKEN='…'
 ```
 
-## 3. GitHub secret
+## 4. GitHub secret
 
 On [Dashlink-ai/dashlink-flutter](https://github.com/Dashlink-ai/dashlink-flutter):
 
@@ -31,7 +39,7 @@ On [Dashlink-ai/dashlink-flutter](https://github.com/Dashlink-ai/dashlink-flutte
 
 An org-level `PUB_TOKEN` also works if multiple Flutter packages share one publisher.
 
-## 4. First publish
+## 5. First publish
 
 The **first** version may need a one-time browser or local publish if automation is denied:
 
