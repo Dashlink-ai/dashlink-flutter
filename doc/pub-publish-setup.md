@@ -29,15 +29,11 @@ dart pub token add https://pub.dev --env-var PUB_TOKEN
 export PUB_TOKEN='…'
 ```
 
-## 4. GitHub secret
+## 4. Workflow
 
-On [Dashlink-ai/dashlink-flutter](https://github.com/Dashlink-ai/dashlink-flutter):
+[`.github/workflows/pub-publish.yml`](../.github/workflows/pub-publish.yml) calls `dart-lang/setup-dart/.github/workflows/publish.yml@v1` (OIDC). Tag pattern on pub.dev must be bare `{{version}}` (e.g. tag `1.0.2`).
 
-- Settings → Secrets and variables → Actions → **New repository secret**
-- Name: `PUB_TOKEN`
-- Value: the pub.dev upload token
-
-An org-level `PUB_TOKEN` also works if multiple Flutter packages share one publisher.
+Optional: add repo secret `PUB_TOKEN` only if you use a custom publish step instead of the Dart reusable workflow.
 
 ## 5. First publish
 
