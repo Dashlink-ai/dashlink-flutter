@@ -15,7 +15,7 @@ Then push tags and any manual workflow dispatch from that session. Personal acco
 
 ## Before every release
 
-1. Bump `version` in [`pubspec.yaml`](pubspec.yaml), [`android/build.gradle`](android/build.gradle), [`ios/dashlink.podspec`](ios/dashlink.podspec), and [`dashlinkSdkVersion`](lib/dashlink.dart).
+1. Bump `version` in [`pubspec.yaml`](pubspec.yaml), [`android/build.gradle`](android/build.gradle), [`ios/dashlink.podspec`](ios/dashlink.podspec), and [`Dashlink.sdkVersion`](lib/dashlink.dart).
 2. Update native install pins in README and [`docs/getting-started.md`](docs/getting-started.md).
 3. Add a section to [`CHANGELOG.md`](CHANGELOG.md).
 4. Ensure **CI** passes on `main` (`dart analyze`, `dart pub publish --dry-run`, iOS pod lint).

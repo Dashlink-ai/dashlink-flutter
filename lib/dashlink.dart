@@ -1,8 +1,5 @@
 import 'package:flutter/services.dart';
 
-/// Published plugin version (keep in sync with [pubspec.yaml]).
-const String dashlinkSdkVersion = '1.0.2';
-
 /// Resolved Dynamic Link. Mirrors the native `PendingDynamicLink` payload.
 class PendingDynamicLink {
   const PendingDynamicLink({
@@ -49,14 +46,14 @@ class PendingDynamicLink {
   }
 }
 
-/// Flutter wrapper around [dashlink-android](https://github.com/dashlink/dashlink-android)
-/// and [dashlink-ios](https://github.com/dashlink/dashlink-ios).
+/// Flutter wrapper around [dashlink-android](https://github.com/Dashlink-ai/dashlink-android)
+/// and [dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios).
 class Dashlink {
   Dashlink._();
 
   static const MethodChannel _channel = MethodChannel('ai.dashlink/sdk');
 
-  static const String sdkVersion = '1.0.0';
+  static const String sdkVersion = '1.0.2';
 
   /// Persist a Dynamic Link API key (`dlk_sdk_…`) before any resolve.
   static Future<void> configure(String apiKey) async {
