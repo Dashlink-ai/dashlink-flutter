@@ -37,7 +37,11 @@ Optional: add repo secret `PUB_TOKEN` only if you use a custom publish step inst
 
 ## 5. First publish
 
-The **first** version may need a one-time browser or local publish if automation is denied:
+pub.dev rejects **OIDC / GitHub Actions** for a package that does not exist yet (`Only users are allowed to upload new packages`). The first `1.0.2` upload must be from a signed-in **user** account (browser or local CLI with an upload token).
+
+After `dashlink` exists on pub.dev, enable automated publishing (step 2) and use tag-driven workflows for `1.0.3+`.
+
+One-time local publish (upload token or browser OAuth):
 
 ```bash
 git checkout 1.0.2

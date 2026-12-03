@@ -22,7 +22,7 @@ Then push tags and any manual workflow dispatch from that session. Personal acco
 
 ## pub.dev one-time setup
 
-See [`doc/pub-publish-setup.md`](doc/pub-publish-setup.md) for upload tokens and `PUB_TOKEN`.
+See [`doc/pub-publish-setup.md`](doc/pub-publish-setup.md). The **first** pub.dev version must be uploaded by a signed-in user; CI OIDC works for subsequent releases after the package exists.
 
 ## Git tag (pub.dev + GitHub)
 
