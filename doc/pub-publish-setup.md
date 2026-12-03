@@ -38,7 +38,7 @@ The **first** version may need a one-time browser or local publish if automation
 ```bash
 git checkout 1.0.2
 flutter pub get
-dart pub publish -f
+flutter pub publish -f
 ```
 
 After **`dashlink`** exists on pub.dev, tag pushes run [`.github/workflows/pub-publish.yml`](../.github/workflows/pub-publish.yml) with `PUB_TOKEN`.

@@ -54,6 +54,6 @@ Create a Dynamic Link API key (Settings → API Keys → Type Dynamic Link) and 
 
 ## Docs
 
-- [Getting started](docs/getting-started.md)
-- [Deferred deep linking](docs/deferred-deep-linking.md)
-- [Tracking](docs/tracking.md)
+- [Getting started](doc/getting-started.md)
+- [Deferred deep linking](doc/deferred-deep-linking.md)
+- [Tracking](doc/tracking.md)

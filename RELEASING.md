@@ -16,13 +16,13 @@ Then push tags and any manual workflow dispatch from that session. Personal acco
 ## Before every release
 
 1. Bump `version` in [`pubspec.yaml`](pubspec.yaml), [`android/build.gradle`](android/build.gradle), [`ios/dashlink.podspec`](ios/dashlink.podspec), and [`Dashlink.sdkVersion`](lib/dashlink.dart).
-2. Update native install pins in README and [`docs/getting-started.md`](docs/getting-started.md).
+2. Update native install pins in README and [`doc/getting-started.md`](doc/getting-started.md).
 3. Add a section to [`CHANGELOG.md`](CHANGELOG.md).
 4. Ensure **CI** passes on `main` (`dart analyze`, `dart pub publish --dry-run`, iOS pod lint).
 
 ## pub.dev one-time setup
 
-See [`docs/pub-publish-setup.md`](docs/pub-publish-setup.md) for upload tokens and `PUB_TOKEN`.
+See [`doc/pub-publish-setup.md`](doc/pub-publish-setup.md) for upload tokens and `PUB_TOKEN`.
 
 ## Git tag (pub.dev + GitHub)
 

@@ -18,7 +18,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: dart analyze --fatal-infos lib
-      - run: dart pub publish --dry-run
+      - run: flutter pub publish --dry-run
 
   ios-pod:
     runs-on: macos-latest
@@ -28,4 +28,7 @@ jobs:
         run: gem install cocoapods --no-document
       - name: Pod lib lint
         working-directory: ios
-        run: pod lib lint dashlink.podspec --quick --platforms=ios --swift-version=5.9
+        run: |
+          # Lint from the checkout; published podspec still uses git tag source.
+          ruby -pi -e "gsub(/s\\.source.*$/, \"s.source = { :path => '.' }\")" dashlink.podspec
+          pod lib lint dashlink.podspec --quick --platforms=ios --swift-version=5.9
