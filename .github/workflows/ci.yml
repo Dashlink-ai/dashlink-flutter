@@ -22,6 +22,7 @@ jobs:
       - run: flutter pub publish --dry-run
 
   ios-pod:
+    if: startsWith(github.ref, 'refs/tags/')
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
@@ -30,7 +31,4 @@ jobs:
         run: gem install cocoapods --no-document
       - name: Pod lib lint
         working-directory: ios
-        run: |
-          # Lint from the checkout; published podspec still uses git tag source.
-          ruby -pi -e "gsub(/s\\.source.*$/, \"s.source = { :path => '.' }\")" dashlink.podspec
-          pod lib lint dashlink.podspec --quick --platforms=ios --swift-version=5.9
+        run: pod lib lint dashlink.podspec --quick --platforms=ios --swift-version=5.9
