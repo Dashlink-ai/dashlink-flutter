@@ -2,11 +2,16 @@
 
 One-time setup. Use the Dashlink engineering pub.dev account (not a personal login) for tokens.
 
-## 1. pub.dev account and publisher
+## 1. pub.dev account and verified publisher (`dashlink.ai`)
 
-1. Sign in at [pub.dev](https://pub.dev/) as **engineering-dashlink** (or the org-linked Google account).
-2. Optionally create a **verified publisher** (GitHub org **Dashlink-ai** or domain **dashlink.ai**) so the package lists under your brand.
-3. Confirm you can open [publish a new package](https://pub.dev/packages/publish) while signed in.
+The [package page](https://pub.dev/packages/dashlink) shows **Publisher: dashlink.ai** only after two pub.dev steps (not something in `pubspec.yaml`).
+
+1. Sign in at [pub.dev](https://pub.dev/) with the Google account that **owns** the domain property **`dashlink.ai`** in [Google Search Console](https://search.google.com/search-console) (domain property, not URL-prefix only).
+2. [Create publisher](https://pub.dev/create-publisher): domain **`dashlink.ai`** → **Start verification** → confirm.
+3. [Transfer `dashlink`](https://pub.dev/packages/dashlink/admin) → **Package ownership** → move to publisher **`dashlink.ai`** (irreversible; uploaders become publisher members only).
+4. On [publisher admin](https://pub.dev/publishers/dashlink.ai/admin), set public contact to **engineering@dashlink.ai** and invite other members if needed.
+
+If create publisher fails, fix Search Console ownership first (the same Google user must be verifier or an **Owner** on the **`dashlink.ai`** domain property).
 
 ## 2. Automated publishing (recommended)
 
