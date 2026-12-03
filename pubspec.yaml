@@ -4,7 +4,6 @@ version: 1.0.2
 homepage: https://github.com/Dashlink-ai/dashlink-flutter
 repository: https://github.com/Dashlink-ai/dashlink-flutter
 issue_tracker: https://github.com/Dashlink-ai/dashlink-flutter/issues
-license: Apache-2.0
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
