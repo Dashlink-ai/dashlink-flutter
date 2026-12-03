@@ -1,5 +1,8 @@
 import 'package:flutter/services.dart';
 
+/// Published plugin version (keep in sync with [pubspec.yaml]).
+const String dashlinkSdkVersion = '1.0.2';
+
 /// Resolved Dynamic Link. Mirrors the native `PendingDynamicLink` payload.
 class PendingDynamicLink {
   const PendingDynamicLink({

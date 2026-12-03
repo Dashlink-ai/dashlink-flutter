@@ -15,16 +15,18 @@ REST keys (`dlk_live_`) are rejected. `setDynamicLinkHosts` restricts which http
 
 ```yaml
 dependencies:
-  dashlink: ^1.0.0
+  dashlink: ^1.0.2
 ```
 
 Also add the native SDKs:
 
 ```kotlin
-implementation("ai.dashlink:dashlink-android:1.0.0")
+implementation("ai.dashlink:dashlink-android:1.0.2")
 ```
 
-iOS: the plugin podspec pulls `pod 'Dashlink', '~> 1.0.0'`.
+JitPack: `com.github.Dashlink-ai:dashlink-android:1.0.2`.
+
+iOS: `pod 'Dashlink', '~> 1.0.2'` or SPM tag **1.0.2** from [dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios).
 
 ## 3. Declare the Dynamic Link host
 
@@ -41,14 +43,16 @@ Forward every URL from the app-links stream (or `uni_links`) into `handleUnivers
 
 ```dart
 final pending = await Dashlink.handleUniversalLink(url);
-pending?.appUrl; // route
+pending?.appUrl;
 ```
 
-On Android, `getDynamicLink()` also reads the current activity intent, so a cold start from an App Link is covered there. On iOS, `getDynamicLink()` is only the pasteboard check. A live Universal Link must go through `handleUniversalLink`.
+## 5. Deferred first open
 
-## 5. Decide whether you need the SDK
+Call `getDynamicLink()` once at startup, after `configure` and `setDynamicLinkHosts`.
 
-- **Routing only** (app already installed, host declared): the OS delivers the short URL. You can parse it yourself or call JSON resolve.
-- **Deferred + joinable tracking**: keep this plugin. Call `getDynamicLink()` once at startup.
+```dart
+final pending = await Dashlink.getDynamicLink();
+pending?.appUrl;
+```
 
-Without the SDK, a fresh install opens on the home screen and the store tap cannot be joined to first open. Desktop and web builds have no Play referrer and no Universal Link pasteboard.
+See [deferred-deep-linking.md](deferred-deep-linking.md).

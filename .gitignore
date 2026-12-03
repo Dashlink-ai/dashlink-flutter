@@ -6,6 +6,6 @@
 .DS_Store
 build/
 *.iml
-pubspec.lock
+example/pubspec.lock
 /example/.dart_tool/
 /example/build/

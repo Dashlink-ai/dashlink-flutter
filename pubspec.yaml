@@ -1,9 +1,9 @@
 name: dashlink
 description: Flutter wrapper around the Dashlink Android and iOS SDKs for App Dynamic Links and deferred first-open recovery.
-version: 1.0.0
-homepage: https://github.com/dashlink/dashlink-flutter
-repository: https://github.com/dashlink/dashlink-flutter
-issue_tracker: https://github.com/dashlink/dashlink-flutter/issues
+version: 1.0.2
+homepage: https://github.com/Dashlink-ai/dashlink-flutter
+repository: https://github.com/Dashlink-ai/dashlink-flutter
+issue_tracker: https://github.com/Dashlink-ai/dashlink-flutter/issues
 
 environment:
   sdk: ">=3.3.0 <4.0.0"

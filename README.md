@@ -2,8 +2,8 @@
 
 Flutter plugin around the native Dashlink SDKs:
 
-- Android: [dashlink-android](https://github.com/dashlink/dashlink-android) (`getDynamicLink` + Play Install Referrer)
-- iOS: [dashlink-ios](https://github.com/dashlink/dashlink-ios) (`handleUniversalLink` + pasteboard first-open)
+- Android: [dashlink-android](https://github.com/Dashlink-ai/dashlink-android) (`getDynamicLink` + Play Install Referrer)
+- iOS: [dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios) (`handleUniversalLink` + pasteboard first-open)
 
 Routing still requires an `autoVerify` intent-filter / `applinks:` host in the **native** app. This plugin does not replace association. It is not an MMP: no SKAdNetwork, no in-app events, no link creation.
 
@@ -31,7 +31,7 @@ live?.appUrl;
 
 ```yaml
 dependencies:
-  dashlink: ^1.0.0
+  dashlink: ^1.0.2
 ```
 
 Also add the native SDKs:
@@ -39,10 +39,12 @@ Also add the native SDKs:
 **Android** `app/build.gradle.kts`:
 
 ```kotlin
-implementation("ai.dashlink:dashlink-android:1.0.0")
+implementation("ai.dashlink:dashlink-android:1.0.2")
 ```
 
-**iOS**: the plugin podspec pulls `pod 'Dashlink', '~> 1.0.0'`.
+JitPack alternative: `com.github.Dashlink-ai:dashlink-android:1.0.2` (add `jitpack.io`).
+
+**iOS**: CocoaPods `pod 'Dashlink', '~> 1.0.2'` or SPM from [dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios) tag **1.0.2** (the Flutter podspec declares `Dashlink` **~> 1.0.2**).
 
 Declare the Dynamic Link host in `AndroidManifest.xml` and Associated Domains.
 

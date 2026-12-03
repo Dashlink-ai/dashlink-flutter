@@ -1,5 +1,5 @@
 group = "ai.dashlink.flutter"
-version = "1.0.0"
+version = "1.0.2"
 
 buildscript {
     repositories {
@@ -31,5 +31,5 @@ android {
 }
 
 dependencies {
-    compileOnly("ai.dashlink:dashlink-android:1.0.0")
+    compileOnly("ai.dashlink:dashlink-android:1.0.2")
 }
