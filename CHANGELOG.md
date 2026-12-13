@@ -1,15 +1,23 @@
 # Changelog
 
+## Unreleased
+
+- **Breaking:** `Dashlink.configure(apiKey)` is required before `getDynamicLink` / `handleUniversalLink`. Use a Dynamic Link key (`dlk_sdk_…`).
+
+## 1.0.3
+
+- Replace the short license notice with the full Apache License 2.0 text (`LICENSE`, plus `NOTICE`) so pub.dev recognizes the license.
+- Add pub.dev topics: `deep-linking`, `dynamic-links`, `deferred-deep-link`.
+- Runnable `example/` with Android and iOS platform folders, placeholder host declarations (`autoVerify` intent-filter, Associated Domains) and native SDK 1.0.2 pins.
+- README: add "Migrating from firebase_dynamic_links" section.
+- Update the package description. Native SDK pins stay at **1.0.2**.
+
 ## 1.0.2
 
 - Align native pins with Android/iOS SDK **1.0.2** (Maven, CocoaPods/SPM).
 - Repository and docs URLs point to **Dashlink-ai** org.
 - CI (`dart analyze`, `pub publish --dry-run`, iOS pod lint) and pub.dev publish workflow.
 - First pub.dev release as package **`dashlink`**.
-
-## Unreleased
-
-- **Breaking:** `Dashlink.configure(apiKey)` is required before `getDynamicLink` / `handleUniversalLink`. Use a Dynamic Link key (`dlk_sdk_…`).
 
 ## 1.0.0
 
