@@ -1,6 +1,5 @@
 import Flutter
 import UIKit
-import Dashlink
 
 public class DashlinkPlugin: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
