@@ -44,13 +44,7 @@ implementation("ai.dashlink:dashlink-android:1.0.2")
 
 JitPack alternative: `com.github.Dashlink-ai:dashlink-android:1.0.2` (add `jitpack.io`).
 
-**iOS**: CocoaPods Trunk no longer accepts new pods, so add the native SDK from git to your app's `ios/Podfile`, inside `target 'Runner' do`:
-
-```ruby
-pod 'Dashlink', :git => 'https://github.com/Dashlink-ai/dashlink-ios.git', :tag => '1.0.2'
-```
-
-Then run `pod install`. The Flutter podspec declares `Dashlink` **~> 1.0.2**, which this line satisfies.
+**iOS**: nothing to add. The plugin bundles the Dashlink iOS SDK **1.0.2** sources, because a separate `Dashlink` pod cannot be installed next to the `dashlink` plugin pod (CocoaPods treats the two names as the same framework). Do not add a `Dashlink` pod or the `dashlink-ios` Swift package to a Flutter app.
 
 Declare the Dynamic Link host in `AndroidManifest.xml` and Associated Domains.
 
