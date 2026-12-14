@@ -14,7 +14,7 @@ Runnable sample for the `dashlink` Flutter plugin (Android and iOS).
 ## Native SDK pins
 
 - Android: `implementation("ai.dashlink:dashlink-android:1.0.2")` in `android/app/build.gradle.kts` (the plugin declares it `compileOnly`).
-- iOS: the plugin podspec declares `Dashlink ~> 1.0.2`, so CocoaPods resolves the native SDK when you build.
+- iOS: the plugin podspec declares `Dashlink ~> 1.0.2`, which is not on CocoaPods Trunk. Add `pod 'Dashlink', :git => 'https://github.com/Dashlink-ai/dashlink-ios.git', :tag => '1.0.2'` to `ios/Podfile` inside `target 'Runner' do`, then run `pod install`.
 
 ## Run
 

@@ -26,7 +26,7 @@ implementation("ai.dashlink:dashlink-android:1.0.2")
 
 JitPack: `com.github.Dashlink-ai:dashlink-android:1.0.2`.
 
-iOS: `pod 'Dashlink', '~> 1.0.2'` or SPM tag **1.0.2** from [dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios).
+iOS: CocoaPods Trunk no longer accepts new pods. Add `pod 'Dashlink', :git => 'https://github.com/Dashlink-ai/dashlink-ios.git', :tag => '1.0.2'` to your app's `ios/Podfile` (inside `target 'Runner' do`) and run `pod install`. Source: [dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios).
 
 ## 3. Declare the Dynamic Link host
 
