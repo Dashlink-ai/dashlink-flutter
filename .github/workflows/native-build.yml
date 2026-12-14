@@ -46,19 +46,7 @@ jobs:
           cache: true
       - run: flutter pub get
         working-directory: example
-      # example/ios has no Podfile in git. ASSUMPTION: "flutter build ios --config-only" generates it.
-      # If it does not, commit an example/ios/Podfile that carries the git line below and delete this step.
-      - name: Generate Podfile
-        working-directory: example
-        run: flutter build ios --config-only --simulator --no-codesign
-      - name: Pin Dashlink pod to git tag (Trunk is read-only)
-        working-directory: example/ios
-        run: |
-          test -f Podfile
-          if ! grep -q "pod 'Dashlink'" Podfile; then
-            perl -0pi -e "s|(\n[ \t]*)(flutter_install_all_ios_pods)|\$1pod 'Dashlink', :git => 'https://github.com/Dashlink-ai/dashlink-ios.git', :tag => '${DASHLINK_IOS_TAG}'\$1\$2|" Podfile
-          fi
-          grep -n "Dashlink" Podfile
+      # example/ios/Podfile pins the Dashlink pod to the dashlink-ios git tag (Trunk is read-only).
       - name: Build for iOS simulator
         working-directory: example
         run: flutter build ios --simulator --no-codesign --debug
