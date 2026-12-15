@@ -11,7 +11,7 @@ concurrency:
 
 env:
   # Trunk is read-only since 2 Dec 2026, so the native pod is taken from git.
-  DASHLINK_ANDROID_VERSION: "1.0.2"
+  DASHLINK_ANDROID_VERSION: "1.0.3"
 
 jobs:
   android:

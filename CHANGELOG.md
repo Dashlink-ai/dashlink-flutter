@@ -4,6 +4,10 @@
 
 - **Breaking:** `Dashlink.configure(apiKey)` is required before `getDynamicLink` / `handleUniversalLink`. Use a Dynamic Link key (`dlk_sdk_…`).
 
+## 1.0.4
+
+- Pin native Dashlink Android **1.0.3** and bundle Dashlink iOS **1.0.3** sources: first-open `deferred_miss` reporting on both platforms, and the iOS deferred check now keeps the pasteboard link until the resolve succeeds (retryable failures retry on the next launch, up to 3 attempts or 72 hours). No Dart API change; `getDynamicLink()` still returns `null` on a miss.
+
 ## 1.0.3
 
 - Replace the short license notice with the full Apache License 2.0 text (`LICENSE`, plus `NOTICE`) so pub.dev recognizes the license.

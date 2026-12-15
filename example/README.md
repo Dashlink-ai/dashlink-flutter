@@ -13,8 +13,8 @@ Runnable sample for the `dashlink` Flutter plugin (Android and iOS).
 
 ## Native SDK pins
 
-- Android: `implementation("ai.dashlink:dashlink-android:1.0.2")` in `android/app/build.gradle.kts` (the plugin declares it `compileOnly`).
-- iOS: nothing to add. The plugin bundles the Dashlink iOS SDK **1.0.2** sources.
+- Android: `implementation("ai.dashlink:dashlink-android:1.0.3")` in `android/app/build.gradle.kts` (the plugin declares it `compileOnly`).
+- iOS: nothing to add. The plugin bundles the Dashlink iOS SDK **1.0.3** sources.
 
 ## Run
 
