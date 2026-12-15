@@ -8,6 +8,8 @@ Flutter plugin around the native Dashlink SDKs:
 Routing still requires an `autoVerify` intent-filter / `applinks:` host in the **native** app. This plugin does not replace association. It is not an MMP: no SKAdNetwork, no in-app events, no link creation.
 
 ```dart
+import 'package:dashlink/dashlink.dart';
+
 await Dashlink.configure('dlk_sdk_…');
 await Dashlink.setDynamicLinkHosts(['demo.dshl.in']);
 

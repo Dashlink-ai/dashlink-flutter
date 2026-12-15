@@ -5,6 +5,8 @@
 In Dashlink: Settings → API Keys → Type **Dynamic Link**. Copy the `dlk_sdk_…` key (shown once).
 
 ```dart
+import 'package:dashlink/dashlink.dart';
+
 await Dashlink.configure('dlk_sdk_…');
 await Dashlink.setDynamicLinkHosts(['demo.dshl.in']);
 ```
@@ -15,7 +17,7 @@ REST keys (`dlk_live_`) are rejected. `setDynamicLinkHosts` restricts which http
 
 ```yaml
 dependencies:
-  dashlink: ^1.0.2
+  dashlink: ^1.0.3
 ```
 
 Also add the native SDKs:
