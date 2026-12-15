@@ -13,7 +13,7 @@ import ai.dashlink.sdk.PendingDynamicLink
 
 /**
  * Forwards to [ai.dashlink.sdk.Dashlink]. Add the native Android SDK as a
- * dependency of the host app (Maven `ai.dashlink:dashlink-android:1.0.0`).
+ * dependency of the host app (Maven `ai.dashlink:dashlink-android:1.0.2`).
  */
 class DashlinkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware {
     private lateinit var channel: MethodChannel
