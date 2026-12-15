@@ -57,4 +57,6 @@ final pending = await Dashlink.getDynamicLink();
 pending?.appUrl;
 ```
 
+**Order matters on iOS:** call `handleUniversalLink` with the launch URL (if there is one) before `getDynamicLink()`. On iOS `getDynamicLink()` runs the deferred check, and if it runs first the SDK can't tell that the launch came from a link and may report it as a `deferred_miss`.
+
 See [deferred-deep-linking.md](deferred-deep-linking.md).

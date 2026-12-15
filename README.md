@@ -13,12 +13,15 @@ import 'package:dashlink/dashlink.dart';
 await Dashlink.configure('dlk_sdk_…');
 await Dashlink.setDynamicLinkHosts(['demo.dshl.in']);
 
-final pending = await Dashlink.getDynamicLink();
-pending?.appUrl;
-
+// iOS: handle the launch URL (if any) first, then run the deferred check.
 final live = await Dashlink.handleUniversalLink(url);
 live?.appUrl;
+
+final pending = await Dashlink.getDynamicLink();
+pending?.appUrl;
 ```
+
+**Order matters on iOS:** call `handleUniversalLink` with the launch URL (if there is one) before `getDynamicLink()`. On iOS `getDynamicLink()` runs the deferred check, and if it runs first the SDK can't tell that the launch came from a link and may report it as a `deferred_miss`.
 
 ## Two calls
 
