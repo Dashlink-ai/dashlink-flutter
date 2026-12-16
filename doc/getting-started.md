@@ -17,18 +17,18 @@ REST keys (`dlk_live_`) are rejected. `setDynamicLinkHosts` restricts which http
 
 ```yaml
 dependencies:
-  dashlink: ^1.0.3
+  dashlink: ^1.0.4
 ```
 
 Also add the native SDKs:
 
 ```kotlin
-implementation("ai.dashlink:dashlink-android:1.0.2")
+implementation("ai.dashlink:dashlink-android:1.0.3")
 ```
 
-JitPack: `com.github.Dashlink-ai:dashlink-android:1.0.2`.
+JitPack: `com.github.Dashlink-ai:dashlink-android:1.0.3`.
 
-iOS: nothing to add. The plugin bundles the Dashlink iOS SDK **1.0.2** sources ([dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios)). Do not add a separate `Dashlink` pod.
+iOS: nothing to add. The plugin bundles the Dashlink iOS SDK **1.0.3** sources ([dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios)). Do not add a separate `Dashlink` pod.
 
 ## 3. Declare the Dynamic Link host
 
@@ -56,5 +56,7 @@ Call `getDynamicLink()` once at startup, after `configure` and `setDynamicLinkHo
 final pending = await Dashlink.getDynamicLink();
 pending?.appUrl;
 ```
+
+**Order matters on iOS:** call `handleUniversalLink` with the launch URL (if there is one) before `getDynamicLink()`. On iOS `getDynamicLink()` runs the deferred check, and if it runs first the SDK can't tell that the launch came from a link and may report it as a `deferred_miss`.
 
 See [deferred-deep-linking.md](deferred-deep-linking.md).

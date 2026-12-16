@@ -50,5 +50,5 @@ flutter {
 
 dependencies {
     // Native Dashlink SDK is compileOnly in the plugin; the host app must add it.
-    implementation("ai.dashlink:dashlink-android:1.0.2")
+    implementation("ai.dashlink:dashlink-android:1.0.3")
 }

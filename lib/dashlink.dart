@@ -53,7 +53,7 @@ class Dashlink {
 
   static const MethodChannel _channel = MethodChannel('ai.dashlink/sdk');
 
-  static const String sdkVersion = '1.0.3';
+  static const String sdkVersion = '1.0.4';
 
   /// Persist a Dynamic Link API key (`dlk_sdk_…`) before any resolve.
   static Future<void> configure(String apiKey) async {
