@@ -43,6 +43,22 @@ public class DashlinkPlugin: NSObject, FlutterPlugin {
                 }
                 result(Self.map(link))
             }
+        // Stored links (G2). The iOS SDK exposes them as the properties
+        // firstLink / latestLink and the method clearStoredLinks().
+        case "getFirstLink":
+            result(Self.map(DynamicLinks.shared.firstLink))
+        case "getLatestLink":
+            result(Self.map(DynamicLinks.shared.latestLink))
+        case "clearStoredLinks":
+            DynamicLinks.shared.clearStoredLinks()
+            result(nil)
+        // Probabilistic matching opt-out. Under D4 = C the iOS SDK has no
+        // probabilistic matching, so setting is a no-op and reading is false
+        // (spec 7.8).
+        case "setProbabilisticMatchingEnabled":
+            result(nil)
+        case "isProbabilisticMatchingEnabled":
+            result(false)
         default:
             result(FlutterMethodNotImplemented)
         }
@@ -50,6 +66,12 @@ public class DashlinkPlugin: NSObject, FlutterPlugin {
 
     private static func map(_ link: PendingDynamicLink?) -> [String: Any?]? {
         guard let link else { return nil }
+        func nonEmpty(_ value: String?) -> String? {
+            guard let value, !value.isEmpty else { return nil }
+            return value
+        }
+        var confidence = link.matchConfidence
+        if let c = confidence, !c.isFinite { confidence = nil }
         return [
             "appUrl": link.appUrl?.absoluteString,
             "destinationUrl": link.destinationUrl?.absoluteString,
@@ -62,6 +84,13 @@ public class DashlinkPlugin: NSObject, FlutterPlugin {
             "utmMedium": link.utmMedium,
             "utmCampaign": link.utmCampaign,
             "shortUrl": link.shortUrl?.absoluteString,
+            "utmTerm": nonEmpty(link.utmTerm),
+            "utmContent": nonEmpty(link.utmContent),
+            "utmId": nonEmpty(link.utmId),
+            "isFirstOpen": link.isFirstOpen,
+            "deepLinkValue": nonEmpty(link.deepLinkValue),
+            "params": link.params,
+            "matchConfidence": confidence,
         ]
     }
 }
