@@ -31,5 +31,11 @@ android {
 }
 
 dependencies {
+    // Minimum native SDK required: dashlink-android >= 1.1.0 (spec v3.1 wrapper/native
+    // version rule). It is not published yet, so the plugin still compiles against the
+    // latest published 1.0.3 as compileOnly, which also lets it compile when an app
+    // resolves 1.0.x. The 1.1.0 native APIs are called reflectively: on native 1.0.x the
+    // new methods reject with "native_version_too_old" and existing methods keep working.
+    // Move this coordinate to 1.1.0 once the native 1.1.0 artifact is published.
     compileOnly("ai.dashlink:dashlink-android:1.0.3")
 }

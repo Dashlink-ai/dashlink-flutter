@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Phase 1 (G1/G2): PendingDynamicLink gains utmTerm, utmContent, utmId, isFirstOpen, deepLinkValue, params and matchConfidence (all optional or defaulted; payloads from older native SDKs still parse).
+- New methods: Dashlink.getFirstLink(), Dashlink.getLatestLink(), Dashlink.clearStoredLinks(), Dashlink.setProbabilisticMatchingEnabled(bool) and Dashlink.isProbabilisticMatchingEnabled(). They need native Dashlink 1.1.0 or newer and throw a PlatformException with code native_version_too_old on older native SDKs; existing methods keep working.
+
 - **Breaking:** `Dashlink.configure(apiKey)` is required before `getDynamicLink` / `handleUniversalLink`. Use a Dynamic Link key (`dlk_sdk_…`).
 
 ## 1.0.4
