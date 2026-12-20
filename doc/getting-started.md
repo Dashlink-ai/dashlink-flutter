@@ -17,18 +17,18 @@ REST keys (`dlk_live_`) are rejected. `setDynamicLinkHosts` restricts which http
 
 ```yaml
 dependencies:
-  dashlink: ^1.0.4
+  dashlink: ^1.1.0
 ```
 
 Also add the native SDKs:
 
 ```kotlin
-implementation("ai.dashlink:dashlink-android:1.0.3")
+implementation("ai.dashlink:dashlink-android:1.1.0")
 ```
 
-JitPack: `com.github.Dashlink-ai:dashlink-android:1.0.3`.
+JitPack: `com.github.Dashlink-ai:dashlink-android:1.1.0`.
 
-iOS: nothing to add. The plugin bundles the Dashlink iOS SDK **1.0.3** sources ([dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios)). Do not add a separate `Dashlink` pod.
+iOS: nothing to add. The plugin bundles the Dashlink iOS SDK Phase 1 (G1/G2) sources ([dashlink-ios](https://github.com/Dashlink-ai/dashlink-ios)). Do not add a separate `Dashlink` pod.
 
 ## 3. Declare the Dynamic Link host
 

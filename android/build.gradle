@@ -1,5 +1,5 @@
 group = "ai.dashlink.flutter"
-version = "1.0.4"
+version = "1.1.0"
 
 buildscript {
     repositories {
@@ -31,5 +31,10 @@ android {
 }
 
 dependencies {
-    compileOnly("ai.dashlink:dashlink-android:1.0.3")
+    // Minimum native SDK required: dashlink-android >= 1.1.0 (spec v3.1 wrapper/native
+    // version rule), compiled against as compileOnly; the host app adds the native SDK.
+    // The 1.1.0 native APIs are called reflectively: on native 1.0.x the new methods
+    // reject with "native_version_too_old" and existing methods keep working.
+    // Release order: publish dashlink-android 1.1.0 before this plugin is published.
+    compileOnly("ai.dashlink:dashlink-android:1.1.0")
 }
