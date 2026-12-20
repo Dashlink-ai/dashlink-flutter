@@ -2,6 +2,8 @@
 
 ## 1.1.0
 
+- Phase 2 (G4) in-app link creation: Dashlink.createLink(CreateLinkOptions) returning a CreatedLink (url, backHalf, domain, reused), CreateLinkUtm, and Dashlink.setApiBaseUrl(url) (testing and staging only). Failures throw a typed DashlinkException whose code is unauthorized, scope_missing, sdk_create_disabled, key_owner_invalid, quota_exceeded, rate_limited (with retryAfterSeconds from Retry-After), invalid_destination, domain_not_allowed, allow_list_empty, template_not_found, back_half_taken, network, api_error (for subscription_required and other server codes) or native_version_too_old. On Android createLink needs a native dashlink-android build that includes the G4 createLink API and otherwise throws native_version_too_old; iOS uses the bundled Dashlink iOS SDK sources, updated with G4.
+
 - Phase 2 (G3) diagnostics: Dashlink.enableLogging([enabled]), Dashlink.setLogLevel(level), Dashlink.logHandler / Dashlink.setLogHandler(handler), and Dashlink.validateIntegration() returning a ValidationReport of checks (LogLevel, CheckStatus, ValidationCheck). Logging is off by default; API keys are masked. On Android these calls need a native dashlink-android build that includes the G3 diagnostics API and otherwise throw a PlatformException with code native_version_too_old; iOS uses the bundled Dashlink iOS SDK sources, updated with the G3 diagnostics. See doc/diagnostics.md.
 
 - Phase 1 (G1/G2): PendingDynamicLink gains utmTerm, utmContent, utmId, isFirstOpen, deepLinkValue, params and matchConfidence (all optional or defaulted; payloads from older native SDKs still parse).
