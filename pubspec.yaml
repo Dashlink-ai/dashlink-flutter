@@ -1,6 +1,6 @@
 name: dashlink
 description: Flutter plugin for Dashlink App Dynamic Links. Deep linking into installed apps, deferred deep linking on first open, and campaign link tracking.
-version: 1.1.0
+version: 1.2.0
 homepage: https://github.com/Dashlink-ai/dashlink-flutter
 repository: https://github.com/Dashlink-ai/dashlink-flutter
 issue_tracker: https://github.com/Dashlink-ai/dashlink-flutter/issues

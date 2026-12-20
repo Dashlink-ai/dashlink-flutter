@@ -28,11 +28,22 @@ class DashlinkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityA
     private var activity: Activity? = null
     private var appContext: android.content.Context? = null
     private var hosts: List<String> = emptyList()
+    private var diagnostics: DashlinkDiagnosticsBridge? = null
+    private var createLink: DashlinkCreateLinkBridge? = null
 
     override fun onAttachedToEngine(@NonNull binding: FlutterPlugin.FlutterPluginBinding) {
         channel = MethodChannel(binding.binaryMessenger, "ai.dashlink/sdk")
         channel.setMethodCallHandler(this)
         appContext = binding.applicationContext
+        diagnostics = DashlinkDiagnosticsBridge(
+            channel = channel,
+            contextProvider = { appContext ?: activity },
+            applyHosts = { ctx -> applyHosts(ctx) },
+        )
+        createLink = DashlinkCreateLinkBridge(
+            contextProvider = { appContext ?: activity },
+            applyHosts = { ctx -> applyHosts(ctx) },
+        )
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -50,6 +61,14 @@ class DashlinkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityA
             } catch (e: Exception) {
                 result.error("configure", e.message, null)
             }
+            return
+        }
+        if (diagnostics?.handles(call.method) == true) {
+            diagnostics?.handle(call, result)
+            return
+        }
+        if (createLink?.handles(call.method) == true) {
+            createLink?.handle(call, result)
             return
         }
         if (call.method == "setDynamicLinkHosts") {
@@ -160,6 +179,8 @@ class DashlinkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityA
 
     override fun onDetachedFromEngine(@NonNull binding: FlutterPlugin.FlutterPluginBinding) {
         channel.setMethodCallHandler(null)
+        diagnostics = null
+        createLink = null
     }
 
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
