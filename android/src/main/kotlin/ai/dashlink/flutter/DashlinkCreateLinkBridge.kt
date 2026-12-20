@@ -81,11 +81,10 @@ internal class DashlinkCreateLinkBridge(
             result.error("no_context", "Dashlink needs an application context", null)
             return
         }
-        val destination = call.argument<String>("destinationUrl")
-        if (destination.isNullOrEmpty()) {
-            result.error("invalid_destination", "destinationUrl is required", mapOf("serverCode" to "invalid_destination"))
-            return
-        }
+        // destinationUrl is optional: an omitted or blank value is passed as ""
+        // and the native SDK leaves destination_url out of the request, so the
+        // template's destination applies (spec v3.1 section 6 req 3(a)).
+        val destination = call.argument<String>("destinationUrl") ?: ""
         applyHosts(ctx)
         val options = buildOptions(call, destination)
         val sdk = Dashlink.getInstance(ctx)

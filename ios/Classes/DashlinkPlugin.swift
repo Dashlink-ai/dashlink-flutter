@@ -103,14 +103,22 @@ public class DashlinkPlugin: NSObject, FlutterPlugin {
         // In-app link creation (G4).
         case "createLink":
             let args = (call.arguments as? [String: Any]) ?? [:]
-            let destination = (args["destinationUrl"] as? String) ?? ""
-            guard let destinationUrl = URL(string: destination) else {
-                result(FlutterError(
-                    code: "invalid_destination",
-                    message: "destinationUrl is not a valid URL",
-                    details: ["serverCode": "invalid_destination"]
-                ))
-                return
+            // destinationUrl is optional: when omitted or blank, nil is passed so
+            // destination_url is left out of the request and the template's
+            // destination applies. A non-blank value that is not a URL is rejected.
+            let destination = ((args["destinationUrl"] as? String) ?? "")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            var destinationUrl: URL? = nil
+            if !destination.isEmpty {
+                guard let parsed = URL(string: destination) else {
+                    result(FlutterError(
+                        code: "invalid_destination",
+                        message: "destinationUrl is not a valid URL",
+                        details: ["serverCode": "invalid_destination"]
+                    ))
+                    return
+                }
+                destinationUrl = parsed
             }
             var params: [String: String] = [:]
             if let rawParams = args["params"] as? [String: Any] {

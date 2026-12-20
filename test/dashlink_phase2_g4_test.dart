@@ -116,6 +116,23 @@ void main() {
       expect(o.toJson()['utm'], {'source': 'app', 'campaign': 'invite'});
     });
 
+    test(
+        'omitted destinationUrl with templateId is left out so the template destination applies',
+        () {
+      const o = CreateLinkOptions(templateId: 'TPL-0001');
+      expect(o.destinationUrl, isNull);
+      expect(o.toMap(), {'templateId': 'TPL-0001'});
+      expect(o.toMap().containsKey('destinationUrl'), isFalse);
+      expect(o.toJson(), {'template_id': 'TPL-0001'});
+      expect(o.toJson().containsKey('destination_url'), isFalse);
+    });
+
+    test('blank destinationUrl with templateId is left out', () {
+      const o = CreateLinkOptions(destinationUrl: '', templateId: 'TPL-0001');
+      expect(o.toMap(), {'templateId': 'TPL-0001'});
+      expect(o.toJson(), {'template_id': 'TPL-0001'});
+    });
+
     test('params map is copied, not shared', () {
       final params = {'a': '1'};
       final o = CreateLinkOptions(
@@ -143,6 +160,24 @@ void main() {
       expect(link.backHalf, 'Ab12Cd');
       expect(link.domain, 'yourbrand.dshl.in');
       expect(link.reused, isFalse);
+    });
+
+    test(
+        'omitted destinationUrl with templateId sends only templateId on the channel',
+        () async {
+      mockHandler((_) async => {
+            'url': 'https://yourbrand.dshl.in/Tmpl01',
+            'backHalf': 'Tmpl01',
+            'domain': 'yourbrand.dshl.in',
+            'reused': false,
+          });
+      final link = await Dashlink.createLink(
+          const CreateLinkOptions(templateId: 'TPL-0001'));
+      expect(calls.single.method, 'createLink');
+      expect(calls.single.arguments, {'templateId': 'TPL-0001'});
+      expect((calls.single.arguments as Map).containsKey('destinationUrl'),
+          isFalse);
+      expect(link.backHalf, 'Tmpl01');
     });
 
     test('reused: true (24 h dedupe or Idempotency-Key replay)', () async {

@@ -6,7 +6,7 @@ import Foundation
 ///
 /// Wire names follow the `POST /api/v1/sdk/create_link` JSON contract (snake_case).
 public struct CreateLinkOptions: Equatable, Sendable {
-    public var destinationUrl: URL
+    public var destinationUrl: URL?
     public var templateId: String?
     public var deepLinkValue: String?
     public var params: [String: String]
@@ -21,7 +21,7 @@ public struct CreateLinkOptions: Equatable, Sendable {
     public var expiresInSeconds: Int?
 
     public init(
-        destinationUrl: URL,
+        destinationUrl: URL? = nil,
         templateId: String? = nil,
         deepLinkValue: String? = nil,
         params: [String: String] = [:],
@@ -54,7 +54,11 @@ public struct CreateLinkOptions: Equatable, Sendable {
     /// so template defaults apply.
     func jsonBody() throws -> Data {
         var body: [String: Any] = [:]
-        body["destination_url"] = destinationUrl.absoluteString
+        // Omit destination_url when no destination is given so the template's
+        // destination_url is used as the default (spec v3.1 section 6 req 3(a)).
+        if let destinationUrl {
+            body["destination_url"] = destinationUrl.absoluteString
+        }
         Self.put(&body, "template_id", templateId)
         Self.put(&body, "deep_link_value", deepLinkValue)
         if !params.isEmpty {

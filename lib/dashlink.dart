@@ -764,13 +764,16 @@ class CreateLinkUtm {
 /// Options for [Dashlink.createLink] (spec v3.1 section 6,
 /// `POST /api/v1/sdk/create_link`).
 ///
-/// [destinationUrl] is the https web fallback destination. The template is
+/// [destinationUrl] is the optional https web fallback destination. When it is
+/// null or blank and a template applies ([templateId], or the organization's
+/// default template), the template's destination is used (spec v3.1 section 6
+/// req 3(a)). The template is
 /// [templateId], or the organization's default template when [templateId] is
 /// null. The template decides the domain, store URLs and
 /// platform behaviour; the request cannot choose a domain.
 class CreateLinkOptions {
   const CreateLinkOptions({
-    required this.destinationUrl,
+    this.destinationUrl,
     this.templateId,
     this.deepLinkValue,
     this.params = const <String, String>{},
@@ -781,8 +784,9 @@ class CreateLinkOptions {
     this.expiresInSeconds,
   });
 
-  /// https web fallback destination.
-  final String destinationUrl;
+  /// Optional https web fallback destination. Null or blank means the
+  /// template's destination is used.
+  final String? destinationUrl;
   final String? templateId;
   final String? deepLinkValue;
 
@@ -808,7 +812,7 @@ class CreateLinkOptions {
       if (value != null && value.isNotEmpty) out[key] = value;
     }
 
-    out['destinationUrl'] = destinationUrl;
+    put('destinationUrl', destinationUrl);
     put('templateId', templateId);
     put('deepLinkValue', deepLinkValue);
     if (params.isNotEmpty) out['params'] = Map<String, String>.of(params);
