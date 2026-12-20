@@ -16,7 +16,7 @@ import java.lang.reflect.Proxy
  * which does not declare the G3 diagnostics API yet. Every G3 member is
  * therefore reached by reflection, the same pattern Phase 1 uses for the
  * 1.1.0 stored-link methods. When the loaded native SDK has no G3 API the
- * call fails cleanly with [ERROR_UNAVAILABLE]; nothing throws
+ * call fails cleanly with [DashlinkPlugin.ERROR_NATIVE_TOO_OLD]; nothing throws
  * NoSuchMethodError or NoClassDefFoundError.
  */
 internal class DashlinkDiagnosticsBridge(
@@ -31,7 +31,7 @@ internal class DashlinkDiagnosticsBridge(
     fun handle(call: io.flutter.plugin.common.MethodCall, result: MethodChannel.Result) {
         if (!isAvailable()) {
             result.error(
-                ERROR_UNAVAILABLE,
+                DashlinkPlugin.ERROR_NATIVE_TOO_OLD,
                 "Dashlink.${call.method} needs a native dashlink-android build that includes the G3 diagnostics API " +
                     "(loaded native version " + (NativeBridge.nativeVersion() ?: "unknown") + ")",
                 NativeBridge.nativeVersion(),
@@ -59,7 +59,7 @@ internal class DashlinkDiagnosticsBridge(
             val cause = e.targetException ?: e
             result.error("diagnostics", cause.message, null)
         } catch (e: LinkageError) {
-            result.error(ERROR_UNAVAILABLE, e.message, null)
+            result.error(DashlinkPlugin.ERROR_NATIVE_TOO_OLD, e.message, null)
         } catch (e: Exception) {
             result.error("diagnostics", e.message, null)
         }
@@ -151,7 +151,6 @@ internal class DashlinkDiagnosticsBridge(
         })
 
     companion object {
-        const val ERROR_UNAVAILABLE = "diagnostics_unavailable"
         private val METHODS = setOf("enableLogging", "validateIntegration")
 
         @Volatile

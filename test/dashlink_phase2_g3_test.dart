@@ -267,16 +267,16 @@ void main() {
       expect(CheckStatus.info.wireName, 'INFO');
     });
 
-    test('native diagnostics_unavailable error surfaces as PlatformException',
+    test('old native SDK native_version_too_old error surfaces as PlatformException',
         () async {
       mockHandler((_) async => throw PlatformException(
-            code: 'diagnostics_unavailable',
+            code: 'native_version_too_old',
             message: 'native SDK has no G3 diagnostics API',
           ));
       await expectLater(
         Dashlink.validateIntegration(),
         throwsA(isA<PlatformException>()
-            .having((e) => e.code, 'code', 'diagnostics_unavailable')),
+            .having((e) => e.code, 'code', 'native_version_too_old')),
       );
     });
   });

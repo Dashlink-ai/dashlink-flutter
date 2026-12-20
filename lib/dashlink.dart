@@ -253,14 +253,14 @@ class Dashlink {
   /// masked (`dlk_sdk_<first4>...`) and logged URLs never include query
   /// parameters.
   ///
-  /// Throws a [PlatformException] with code "diagnostics_unavailable" when the
+  /// Throws a [PlatformException] with code "native_version_too_old" when the
   /// native SDK on the device does not provide the diagnostics API yet.
   static Future<void> enableLogging([bool enabled = true]) =>
       setLogLevel(enabled ? LogLevel.debug : LogLevel.none);
 
   /// Sets the SDK diagnostic log level. [LogLevel.none] turns logging off.
   ///
-  /// Throws a [PlatformException] with code "diagnostics_unavailable" when the
+  /// Throws a [PlatformException] with code "native_version_too_old" when the
   /// native SDK on the device does not provide the diagnostics API yet.
   static Future<void> setLogLevel(LogLevel level) async {
     _installLogCallHandler();
@@ -273,6 +273,10 @@ class Dashlink {
   /// The callback runs asynchronously, after the native call that produced
   /// the line has returned, and any exception it throws is caught, so a
   /// throwing or slow handler never crashes or stalls resolve.
+  ///
+  /// The handler runs on the Dart event loop, so it must not block
+  /// synchronously (for example with blocking I/O or a busy loop); a
+  /// blocking handler stalls Dart until it returns.
   static DashlinkLogHandler? get logHandler => _logHandler;
   static set logHandler(DashlinkLogHandler? handler) {
     _logHandler = handler;
@@ -292,7 +296,7 @@ class Dashlink {
   /// timeout and a total of at most 10 s. [ValidationReport.passed] is true
   /// when no check is [CheckStatus.fail].
   ///
-  /// Throws a [PlatformException] with code "diagnostics_unavailable" when the
+  /// Throws a [PlatformException] with code "native_version_too_old" when the
   /// native SDK on the device does not provide the diagnostics API yet.
   static Future<ValidationReport> validateIntegration() async {
     final raw =

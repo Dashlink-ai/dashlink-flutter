@@ -25,6 +25,8 @@ await Dashlink.enableLogging(false);  // LogLevel.none
   handler set with `logHandler` / `setLogHandler`. The handler runs
   asynchronously and exceptions it throws are caught, so it never crashes or
   stalls resolve.
+  The handler runs on the Dart event loop, so it must not block
+  synchronously (for example with blocking I/O or a busy loop).
 - API keys are masked to `dlk_sdk_<first4>...`; logged URLs drop query strings.
 - `validateIntegration()` is debug-only and publishes no analytics. `passed`
   is true when no check is `FAIL`.
@@ -37,5 +39,5 @@ await Dashlink.enableLogging(false);  // LogLevel.none
 - Android: the diagnostics API is reached through the native
   `dashlink-android` SDK. If the native SDK on the device does not include it,
   `enableLogging`, `setLogLevel` and `validateIntegration` throw a
-  `PlatformException` with code `diagnostics_unavailable`. iOS uses the
+  `PlatformException` with code `native_version_too_old`. iOS uses the
   Dashlink iOS SDK sources bundled in this plugin.
