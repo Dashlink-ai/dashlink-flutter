@@ -36,7 +36,7 @@ pending?.appUrl;
 
 ```yaml
 dependencies:
-  dashlink: ^1.0.4
+  dashlink: ^1.1.0
 ```
 
 Also add the native SDKs:
@@ -44,12 +44,12 @@ Also add the native SDKs:
 **Android** `app/build.gradle.kts`:
 
 ```kotlin
-implementation("ai.dashlink:dashlink-android:1.0.3")
+implementation("ai.dashlink:dashlink-android:1.1.0")
 ```
 
-JitPack alternative: `com.github.Dashlink-ai:dashlink-android:1.0.3` (add `jitpack.io`).
+JitPack alternative: `com.github.Dashlink-ai:dashlink-android:1.1.0` (add `jitpack.io`).
 
-**iOS**: nothing to add. The plugin bundles the Dashlink iOS SDK **1.0.3** sources, because a separate `Dashlink` pod cannot be installed next to the `dashlink` plugin pod (CocoaPods treats the two names as the same framework). Do not add a `Dashlink` pod or the `dashlink-ios` Swift package to a Flutter app.
+**iOS**: nothing to add. The plugin bundles the Dashlink iOS SDK Phase 1 (G1/G2) sources, because a separate `Dashlink` pod cannot be installed next to the `dashlink` plugin pod (CocoaPods treats the two names as the same framework). Do not add a `Dashlink` pod or the `dashlink-ios` Swift package to a Flutter app.
 
 Declare the Dynamic Link host in `AndroidManifest.xml` and Associated Domains.
 
