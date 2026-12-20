@@ -2,9 +2,24 @@ import Flutter
 import UIKit
 
 public class DashlinkPlugin: NSObject, FlutterPlugin {
+    private var channel: FlutterMethodChannel?
+
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "ai.dashlink/sdk", binaryMessenger: registrar.messenger())
-        registrar.addMethodCallDelegate(DashlinkPlugin(), channel: channel)
+        let instance = DashlinkPlugin()
+        instance.channel = channel
+        registrar.addMethodCallDelegate(instance, channel: channel)
+        // G3: forward SDK log lines to Dart (`onLog`). The bundled SDK delivers
+        // logHandler callbacks on its own background serial queue, so a slow
+        // Dart side never stalls resolve; the channel call hops to main.
+        DynamicLinks.logHandler = { [weak instance] level, line in
+            DispatchQueue.main.async {
+                instance?.channel?.invokeMethod(
+                    "onLog",
+                    arguments: ["level": String(describing: level), "message": line]
+                )
+            }
+        }
     }
 
     public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
@@ -42,6 +57,32 @@ public class DashlinkPlugin: NSObject, FlutterPlugin {
                     return
                 }
                 result(Self.map(link))
+            }
+        // Diagnostics (G3).
+        case "enableLogging":
+            let args = call.arguments as? [String: Any]
+            let name = (args?["level"] as? String) ?? "debug"
+            let level: LogLevel
+            switch name {
+            case "none": level = .none
+            case "error": level = .error
+            case "info": level = .info
+            default: level = .debug
+            }
+            DynamicLinks.enableLogging(level)
+            result(nil)
+        case "validateIntegration":
+            DynamicLinks.shared.validateIntegration { report in
+                let checks: [[String: Any?]] = report.checks.map { check in
+                    [
+                        "id": check.id,
+                        "status": check.status.rawValue,
+                        "message": check.message,
+                        "fix": check.fix,
+                    ]
+                }
+                let payload: [String: Any] = ["passed": report.passed, "checks": checks]
+                DispatchQueue.main.async { result(payload) }
             }
         // Stored links (G2). The iOS SDK exposes them as the properties
         // firstLink / latestLink and the method clearStoredLinks().

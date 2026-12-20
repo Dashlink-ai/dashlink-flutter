@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// Resolved Dynamic Link. Mirrors the native [PendingDynamicLink] payload.
@@ -229,9 +232,256 @@ class Dashlink {
     return enabled ?? false;
   }
 
+
+  // ---------------------------------------------------------------------
+  // Diagnostics (G3): enableLogging, logHandler / setLogHandler,
+  // validateIntegration. Debug aids; see doc/diagnostics.md.
+  // ---------------------------------------------------------------------
+
+  static DashlinkLogHandler? _logHandler;
+  static bool _logCallHandlerInstalled = false;
+  static final StreamController<_LogLine> _logLines =
+      StreamController<_LogLine>.broadcast(sync: false);
+  static bool _printLogsToConsole = true;
+
+  /// Turns SDK diagnostic logging on ([LogLevel.debug]) or off
+  /// ([LogLevel.none]). Logging is off by default.
+  ///
+  /// While enabled, native log lines go to Logcat (Android) or the unified
+  /// log (iOS) under the tag `Dashlink`, are printed to the Flutter console,
+  /// and are delivered to [logHandler] when one is set. API keys are always
+  /// masked (`dlk_sdk_<first4>...`) and logged URLs never include query
+  /// parameters.
+  ///
+  /// Throws a [PlatformException] with code "diagnostics_unavailable" when the
+  /// native SDK on the device does not provide the diagnostics API yet.
+  static Future<void> enableLogging([bool enabled = true]) =>
+      setLogLevel(enabled ? LogLevel.debug : LogLevel.none);
+
+  /// Sets the SDK diagnostic log level. [LogLevel.none] turns logging off.
+  ///
+  /// Throws a [PlatformException] with code "diagnostics_unavailable" when the
+  /// native SDK on the device does not provide the diagnostics API yet.
+  static Future<void> setLogLevel(LogLevel level) async {
+    _installLogCallHandler();
+    await _channel.invokeMethod<void>('enableLogging', {'level': level.name});
+  }
+
+  /// Optional callback that receives Dashlink log lines while logging is
+  /// enabled. Set to null to clear it.
+  ///
+  /// The callback runs asynchronously, after the native call that produced
+  /// the line has returned, and any exception it throws is caught, so a
+  /// throwing or slow handler never crashes or stalls resolve.
+  static DashlinkLogHandler? get logHandler => _logHandler;
+  static set logHandler(DashlinkLogHandler? handler) {
+    _logHandler = handler;
+    _installLogCallHandler();
+  }
+
+  /// Registers (or clears, with null) the Dashlink log handler. Same as
+  /// assigning [logHandler].
+  static void setLogHandler(DashlinkLogHandler? handler) {
+    logHandler = handler;
+  }
+
+  /// Checks this app's Dashlink integration and returns a [ValidationReport].
+  ///
+  /// Debug-only aid: it never publishes `app_open` or `deferred_open`
+  /// analytics. Checks run in parallel in the native SDK with a 5 s per-check
+  /// timeout and a total of at most 10 s. [ValidationReport.passed] is true
+  /// when no check is [CheckStatus.fail].
+  ///
+  /// Throws a [PlatformException] with code "diagnostics_unavailable" when the
+  /// native SDK on the device does not provide the diagnostics API yet.
+  static Future<ValidationReport> validateIntegration() async {
+    final raw =
+        await _channel.invokeMapMethod<String, dynamic>('validateIntegration');
+    return ValidationReport.fromMap(raw ?? const <String, dynamic>{});
+  }
+
+  static void _installLogCallHandler() {
+    if (_logCallHandlerInstalled) return;
+    _logCallHandlerInstalled = true;
+    _channel.setMethodCallHandler((call) async {
+      if (call.method != 'onLog') return null;
+      final args = call.arguments;
+      if (args is Map) {
+        final level = LogLevel.fromName(args['level']);
+        final message = args['message']?.toString() ?? '';
+        Timer.run(() => _logLines.add(_LogLine(level, message)));
+      }
+      return null;
+    });
+    _logLines.stream.listen(_deliverLogLine);
+  }
+
+  static void _deliverLogLine(_LogLine line) {
+    if (_printLogsToConsole) {
+      debugPrint('Dashlink [${line.level.name}] ${line.message}');
+    }
+    final handler = _logHandler;
+    if (handler == null) return;
+    try {
+      handler(line.level, line.message);
+    } catch (error) {
+      // A throwing app handler must never crash the SDK (AC-G3-7).
+      assert(() {
+        debugPrint('Dashlink logHandler threw: $error');
+        return true;
+      }());
+    }
+  }
+
+  /// Test seam: when false, log lines are not printed with [debugPrint].
+  @visibleForTesting
+  static set debugPrintLogsToConsole(bool value) => _printLogsToConsole = value;
+
   static Future<PendingDynamicLink?> _storedLink(String method) async {
     final raw = await _channel.invokeMapMethod<String, dynamic>(method);
     if (raw == null) return null;
     return PendingDynamicLink.fromMap(raw);
   }
+}
+/// Verbosity level for Dashlink SDK diagnostic logging.
+///
+/// Logging is [LogLevel.none] (off) by default. [Dashlink.enableLogging] turns
+/// it on at [LogLevel.debug] unless it is disabled again.
+enum LogLevel {
+  none,
+  error,
+  info,
+  debug;
+
+  /// Parses a native level name ("none", "error", "info", "debug").
+  static LogLevel fromName(Object? raw) {
+    final name = raw?.toString().toLowerCase();
+    for (final level in LogLevel.values) {
+      if (level.name == name) return level;
+    }
+    return LogLevel.none;
+  }
+}
+
+/// Receives Dashlink SDK log lines while logging is enabled.
+///
+/// Delivered asynchronously on the Dart event loop, never inline on a resolve.
+/// Exceptions thrown by the handler are caught and never reach the SDK.
+typedef DashlinkLogHandler = void Function(LogLevel level, String message);
+
+/// Outcome status of one check in a [ValidationReport].
+enum CheckStatus {
+  pass,
+  warn,
+  fail,
+  info;
+
+  /// Parses the native status name ("PASS", "WARN", "FAIL", "INFO").
+  /// Unknown values map to [CheckStatus.info].
+  static CheckStatus fromName(Object? raw) {
+    switch (raw?.toString().toUpperCase()) {
+      case 'PASS':
+        return CheckStatus.pass;
+      case 'WARN':
+        return CheckStatus.warn;
+      case 'FAIL':
+        return CheckStatus.fail;
+      default:
+        return CheckStatus.info;
+    }
+  }
+
+  /// The cross-platform status name ("PASS", "WARN", "FAIL", "INFO").
+  String get wireName => name.toUpperCase();
+}
+
+/// One diagnostic check returned by [Dashlink.validateIntegration].
+class ValidationCheck {
+  const ValidationCheck({
+    required this.id,
+    required this.status,
+    required this.message,
+    this.fix,
+  });
+
+  /// Stable cross-platform check id, for example `key.present`.
+  ///
+  /// Android reports `key.present`, `hosts.set`, `manifest.intentFilter`,
+  /// `domain.verified`, `association.file`, `server.key`, `server.features`
+  /// and `network`. iOS reports `key.present`, `hosts.set`,
+  /// `entitlement.associatedDomains`, `association.file`, `server.key`,
+  /// `server.features` and `network`.
+  final String id;
+  final CheckStatus status;
+  final String message;
+
+  /// One-line remedy, or null when the check passed or none applies.
+  final String? fix;
+
+  factory ValidationCheck.fromMap(Map<dynamic, dynamic> map) {
+    final fix = map['fix'];
+    return ValidationCheck(
+      id: map['id']?.toString() ?? '',
+      status: CheckStatus.fromName(map['status']),
+      message: map['message']?.toString() ?? '',
+      fix: (fix is String && fix.isNotEmpty) ? fix : null,
+    );
+  }
+
+  Map<String, dynamic> toMap() => <String, dynamic>{
+        'id': id,
+        'status': status.wireName,
+        'message': message,
+        'fix': fix,
+      };
+
+  @override
+  String toString() => 'ValidationCheck($id, ${status.wireName}: $message)';
+}
+
+/// Result of [Dashlink.validateIntegration].
+class ValidationReport {
+  const ValidationReport({required this.passed, required this.checks});
+
+  /// True if and only if no check has status [CheckStatus.fail].
+  final bool passed;
+  final List<ValidationCheck> checks;
+
+  /// Alias of [passed].
+  bool get ok => passed;
+
+  factory ValidationReport.fromMap(Map<dynamic, dynamic> map) {
+    final checks = <ValidationCheck>[];
+    final raw = map['checks'];
+    if (raw is List) {
+      for (final item in raw) {
+        if (item is Map) checks.add(ValidationCheck.fromMap(item));
+      }
+    }
+    // passed = no check is FAIL (spec v3.1 section 5).
+    final noFail = checks.every((c) => c.status != CheckStatus.fail);
+    return ValidationReport(
+      passed: noFail,
+      checks: List<ValidationCheck>.unmodifiable(checks),
+    );
+  }
+
+  /// The check with [id], or null when this platform does not report it.
+  ValidationCheck? check(String id) {
+    for (final c in checks) {
+      if (c.id == id) return c;
+    }
+    return null;
+  }
+
+  Map<String, dynamic> toMap() => <String, dynamic>{
+        'passed': passed,
+        'checks': checks.map((c) => c.toMap()).toList(),
+      };
+}
+
+class _LogLine {
+  const _LogLine(this.level, this.message);
+  final LogLevel level;
+  final String message;
 }

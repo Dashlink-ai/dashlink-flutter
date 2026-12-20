@@ -84,3 +84,4 @@ More: [Flutter SDK guide](https://docs.dashlink.ai/guides/app-dynamic-links/flut
 - [Getting started](doc/getting-started.md)
 - [Deferred deep linking](doc/deferred-deep-linking.md)
 - [Tracking](doc/tracking.md)
+- [Diagnostics: logging and validateIntegration](doc/diagnostics.md)
